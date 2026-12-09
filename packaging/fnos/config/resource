@@ -1,0 +1,12 @@
+{
+  "data-share": {
+    "shares": [
+      {
+        "name": "fn-webssh"
+      },
+      {
+        "name": "fn-webssh/data"
+      }
+    ]
+  }
+}

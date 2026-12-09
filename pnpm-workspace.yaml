@@ -1,0 +1,6 @@
+packages: []
+
+allowBuilds:
+  esbuild: true
+  ssh2: true
+  cpu-features: false

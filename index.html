@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c1018" />
+    <title>飞牛网页 SSH</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div>
+            <div class="brand-title">飞牛网页 SSH</div>
+            <div class="brand-subtitle">Secure Shell Console</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="connection-pill" id="connection-pill"><i></i><span id="connection-label">未连接</span></div>
+          <button class="icon-button" id="font-smaller" title="缩小字号" aria-label="缩小字号">A−</button>
+          <button class="icon-button" id="font-larger" title="放大字号" aria-label="放大字号">A+</button>
+          <div class="settings-wrap">
+            <button class="icon-button settings-button" id="settings-button" title="主题和显示设置" aria-label="主题和显示设置">◐</button>
+            <div class="theme-menu" id="theme-menu">
+              <label for="theme-select">界面主题</label>
+              <select id="theme-select">
+                <option value="ocean">夜蓝</option>
+                <option value="graphite">石墨</option>
+                <option value="sage">护眼绿</option>
+                <option value="light">浅色</option>
+                <option value="contrast">高对比</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="console-card">
+        <div class="console-toolbar">
+          <div class="tab-row">
+            <div class="terminal-tab active"><span class="tab-dot"></span><span id="tab-title">本机 SSH</span><button id="close-session" class="tab-close" title="断开连接" aria-label="断开连接">×</button></div>
+            <button class="new-tab-button" id="new-session" title="新建连接">＋</button>
+          </div>
+          <div class="host-label"><span class="host-symbol">⌘</span><span id="host-value">NAS 本机 · SSH</span></div>
+        </div>
+
+        <section class="terminal-wrap" aria-label="SSH 终端">
+          <div id="terminal"></div>
+          <div class="connect-overlay" id="connect-overlay">
+            <form class="connect-card" id="connect-form">
+              <div class="card-icon">&gt;_</div>
+              <div class="eyebrow">SECURE SHELL</div>
+              <h1>连接到 NAS</h1>
+              <p class="connect-description">通过 SSH 安全连接本机，使用你的 NAS 账号权限操作主机。</p>
+              <label for="ssh-username">SSH 用户名</label>
+              <input id="ssh-username" name="username" autocomplete="username" placeholder="例如：admin" required maxlength="32" />
+              <label for="ssh-password">SSH 密码</label>
+              <input id="ssh-password" name="password" type="password" autocomplete="current-password" placeholder="输入 NAS 的 SSH 密码" required maxlength="1024" />
+              <div class="ssh-hint"><span class="hint-icon">i</span><span>请先在飞牛「设置 → SSH」中启用 SSH。应用会尝试 NAS 本机 IPv4，密码不会保存。</span></div>
+              <div class="form-error" id="form-error" role="alert"></div>
+              <button class="diagnostics-toggle" id="diagnostics-toggle" type="button">查看连接日志与诊断</button>
+              <section class="diagnostics-panel" id="diagnostics-panel" hidden aria-live="polite">
+                <div class="diagnostics-heading">
+                  <span>连接诊断</span>
+                  <div>
+                    <button id="refresh-diagnostics" type="button">刷新</button>
+                    <button id="copy-diagnostics" type="button">复制</button>
+                  </div>
+                </div>
+                <pre id="diagnostics-output" tabindex="0">尚未读取诊断信息</pre>
+              </section>
+              <button class="connect-button" id="connect-button" type="submit"><span>连接终端</span><span class="button-arrow">→</span></button>
+              <div class="gateway-note"><span class="lock-icon">▣</span> 仅 NAS 管理员可建立终端连接</div>
+            </form>
+          </div>
+        </section>
+
+        <footer class="statusbar">
+          <div class="status-left"><span class="status-led" id="status-led"></span><span id="status-text">等待连接</span></div>
+          <div class="status-right"><span id="user-label">SSH 用户 —</span><span class="status-divider">·</span><span id="terminal-size">80 × 24</span></div>
+        </footer>
+      </main>
+
+      <div class="bottom-note"><span class="keycap">Ctrl</span><span>+</span><span class="keycap">C</span><span>中断当前命令</span><span class="bottom-separator">·</span><span>连接断开时 SSH 会话自动结束</span></div>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

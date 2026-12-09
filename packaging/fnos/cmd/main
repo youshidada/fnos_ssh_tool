@@ -1,0 +1,82 @@
+#!/bin/bash
+
+set -u
+
+APP_NAME="fn-webssh"
+PID_FILE="${TRIM_PKGVAR}/server.pid"
+LOG_FILE="${TRIM_PKGVAR}/info.log"
+APP_DIR="${TRIM_APPDEST}"
+NODE_BIN="/var/apps/nodejs_v24/target/bin/node"
+
+log_msg() {
+    mkdir -p "${TRIM_PKGVAR}"
+    echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" >> "${LOG_FILE}"
+}
+
+is_running() {
+    [ -r "${PID_FILE}" ] || return 1
+    local pid
+    pid=$(head -n 1 "${PID_FILE}" | tr -d '[:space:]')
+    [ -n "${pid}" ] && kill -0 "${pid}" 2>/dev/null
+}
+
+start_app() {
+    is_running && return 0
+    mkdir -p "${TRIM_PKGVAR}"
+
+    if [ ! -x "${NODE_BIN}" ]; then
+        log_msg "Node.js runtime not found at ${NODE_BIN}. Check install_dep_apps=nodejs_v24."
+        return 1
+    fi
+    if [ ! -f "${APP_DIR}/server.cjs" ]; then
+        log_msg "Application server is missing: ${APP_DIR}/server.cjs"
+        return 1
+    fi
+
+    log_msg "Starting ${APP_NAME}"
+    NODE_ENV=production nohup "${NODE_BIN}" "${APP_DIR}/server.cjs" >> "${LOG_FILE}" 2>&1 &
+    echo "$!" > "${PID_FILE}"
+    sleep 1
+    if is_running; then
+        log_msg "${APP_NAME} started"
+        return 0
+    fi
+    rm -f "${PID_FILE}"
+    log_msg "${APP_NAME} failed to start"
+    return 1
+}
+
+stop_app() {
+    if ! is_running; then
+        rm -f "${PID_FILE}"
+        return 0
+    fi
+    local pid count=0
+    pid=$(head -n 1 "${PID_FILE}" | tr -d '[:space:]')
+    log_msg "Stopping ${APP_NAME} (pid ${pid})"
+    kill -TERM "${pid}" 2>/dev/null || true
+    while kill -0 "${pid}" 2>/dev/null && [ "${count}" -lt 8 ]; do
+        sleep 1
+        count=$((count + 1))
+    done
+    if kill -0 "${pid}" 2>/dev/null; then
+        kill -KILL "${pid}" 2>/dev/null || true
+    fi
+    rm -f "${PID_FILE}"
+    return 0
+}
+
+case "${1:-}" in
+    start)
+        start_app
+        ;;
+    stop)
+        stop_app
+        ;;
+    status)
+        if is_running; then exit 0; else exit 3; fi
+        ;;
+    *)
+        exit 1
+        ;;
+esac

@@ -1,0 +1,14 @@
+{
+    ".url": {
+    "fn-webssh.main": {
+      "title": "飞牛网页 SSH",
+            "icon": "images/icon_{0}.png",
+      "type": "iframe",
+      "protocol": "",
+      "gatewayPrefix": "/app/fn-webssh",
+      "gatewaySocket": "app.sock",
+      "url": "/app/fn-webssh/",
+            "allUsers": false
+        }
+    }
+}

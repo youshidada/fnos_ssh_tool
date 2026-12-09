@@ -1,0 +1,11 @@
+appname               = fn-webssh
+version               = 1.0.2
+display_name          = 飞牛网页 SSH
+desc                  = 从飞牛桌面打开网页终端，通过 SSH 管理本机 NAS
+platform              = all
+source                = thirdparty
+maintainer            = youshidada
+distributor           = youshidada
+install_dep_apps      = nodejs_v24
+desktop_uidir         = ui
+desktop_applaunchname = fn-webssh.main

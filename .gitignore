@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+packaging/fnos/app/server.cjs
+packaging/fnos/app/dist/
+packaging/fnos/*.fpk
+release/
+tools/
+.env
+.env.*
+*.log
+.DS_Store
